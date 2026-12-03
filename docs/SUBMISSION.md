@@ -1,9 +1,7 @@
-# Nộp code HIGGS qua GitHub
+# Thông tin bản nộp
 
-1. Tạo repository rỗng; dùng `main` cho bản chốt. Không khởi tạo thêm README hay .gitignore trên web vì gói code đã có.
-2. Giải nén **`HIGGS_CodeOnly_GitHub_v2.zip`** và đưa các mục **bên trong thư mục** lên repository: `README.md`, `.gitignore`, `notebooks/`, `scripts/`, `docs/`, `requirements_verify.txt`. Không tải nguyên ZIP lên nhánh `main`.
-3. Sau commit, kiểm tra sáu notebook, ba script và README đều mở được trên GitHub.
-4. Vào **Releases → Draft a new release**, tạo tag `v1.0.0-submission` từ `main`, đính kèm **`HIGGS_Results_Release_v1.zip`**, rồi Publish release. Gửi thầy hai link: repository và release.
-5. Nếu còn sửa sau khi nộp, có thể tạo nhánh `dev`; khi chốt bản mới, cập nhật `main` và tạo tag/release mới. Giữ tag cũ để đối chiếu bản đã nộp.
+Repository gồm sáu notebook, ba script kiểm tra, hướng dẫn và `requirements_verify.txt`. CSV HIGGS gốc, checkpoint và ZIP kết quả được để ngoài nhánh `main`; các ZIP nằm trong [Release v1.0.0-submission](https://github.com/12-HUNG-0148/higgs-ml-vs-dl-nhom-6/releases/tag/v1.0.0-submission).
 
-Không đưa HIGGS.csv, ZIP kết quả, checkpoint hay dữ liệu sinh ra trong lúc hậu kiểm vào lịch sử Git. Gói này không chứa báo cáo.
+Gửi cho giảng viên [link repository](https://github.com/12-HUNG-0148/higgs-ml-vs-dl-nhom-6) và [link Release](https://github.com/12-HUNG-0148/higgs-ml-vs-dl-nhom-6/releases/tag/v1.0.0-submission). Có thể kiểm tra lại số liệu theo [hướng dẫn chạy](REPRODUCE.md). Báo cáo được nộp riêng, không nằm trong repository này.
+
+Tag Release ghi lại mã nguồn tại thời điểm tạo tag. Các commit chỉnh sửa tài liệu và comment trên nhánh `main` sau thời điểm đó không làm thay đổi ZIP kết quả hoặc nội dung của tag cũ. Khi cần đối chiếu bản nộp gốc, dùng tag; khi đọc tài liệu được cập nhật, dùng nhánh `main`.

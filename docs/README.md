@@ -1,4 +1,4 @@
-# Hướng dẫn đồ án HIGGS
+# Tài liệu HIGGS
 
-- [Kiểm tra và tái lập](REPRODUCE.md)
-- [Cách nộp mã qua GitHub](SUBMISSION.md)
+- [Hướng dẫn kiểm tra kết quả và chạy notebook](REPRODUCE.md)
+- [Thông tin bản nộp](SUBMISSION.md)
