@@ -1,49 +1,43 @@
-# HIGGS — Machine Learning hay Deep Learning trên dữ liệu bảng lớn?
+# So sánh Machine Learning và Deep Learning trên dữ liệu HIGGS
 
-Mã nguồn đồ án Học sâu (Nhóm 6): Logistic Regression, LightGBM, XGBoost và Deep MLP trên HIGGS (11 triệu dòng, 28 đặc trưng, một nhãn). Repository này tập trung vào **code và minh chứng kết quả**, không kèm file báo cáo.
+Bài tập lớn học phần Học sâu của Nhóm 6. Nhóm dùng bốn mô hình để tìm hiểu ảnh hưởng của quy mô dữ liệu và đặc trưng đầu vào đến kết quả phân loại. Repository chứa notebook, mã kiểm tra và hướng dẫn; dữ liệu HIGGS gốc được tải riêng.
 
-## Câu hỏi và thiết kế
+## Mục tiêu và câu hỏi nghiên cứu
 
-- **Q1:** Số mẫu Train 10 nghìn, 100 nghìn, 500 nghìn, 2 triệu, 5 triệu, 10 triệu ảnh hưởng đến hiệu năng ra sao?
-- **Q2:** LOW21, HIGH7, ALL28 và phép bỏ từng đặc trưng cấp cao ảnh hưởng ra sao?
-- Split cố định: Train 10 triệu, Validation 500 nghìn, Test 500 nghìn. Tổng 120 lượt kết quả đã lưu (32 cơ bản, 60 đa seed, 28 lượt bỏ đặc trưng).
+- **Q1:** Khi tăng số mẫu Train qua 10 nghìn, 100 nghìn, 500 nghìn, 2 triệu, 5 triệu và 10 triệu, hiệu năng của các mô hình thay đổi thế nào?
+- **Q2:** Với 5 triệu mẫu Train, LOW21, HIGH7 và ALL28 ảnh hưởng thế nào đến hiệu năng? Nhóm còn thử bỏ lần lượt từng đặc trưng trong HIGH7.
 
-## Các file code
+Chỉ số so sánh chính là ROC-AUC trên Validation. Các chỉ số Accuracy, Precision, Recall, F1-score, Average Precision, Brier Score và ECE giúp xem thêm chất lượng dự đoán. Kết quả Test dành cho đánh giá cuối; notebook tổng hợp còn có Bootstrap và kiểm định DeLong ghép cặp.
 
-| File | Nội dung |
+## Dữ liệu và mô hình
+
+[HIGGS của UCI](https://archive.ics.uci.edu/dataset/280/higgs) gồm 11.000.000 dòng, không có header. Cột đầu là nhãn (0: Background, 1: Signal), tiếp theo là 21 đặc trưng mức thấp (LOW21) và 7 đặc trưng mức cao (HIGH7). ALL28 gồm cả hai nhóm. Các notebook dùng cùng bộ chỉ số: Train 10.000.000, Validation 500.000, Test là 500.000 dòng cuối. Bộ chỉ số đã lưu nằm trong `HIGGS_SPLIT.zip` của gói kết quả.
+
+Bốn mô hình là Logistic Regression, LightGBM, XGBoost và Deep MLP. Logistic Regression và Deep MLP dùng StandardScaler fit trên Train của từng lượt; hai mô hình cây không dùng bước này. Early Stopping và các siêu tham số cụ thể được ghi trong notebook và artifact, trong đó XGBoost nâng cao dùng bộ kết quả V2 đúng giao thức cơ bản.
+
+## Cấu trúc repository
+
+| Đường dẫn | Nội dung |
 |---|---|
-| [`notebooks/LogisticRegression.ipynb`](notebooks/LogisticRegression.ipynb) | Logistic Regression, Q1/Q2 |
-| [`notebooks/LIGHTGBM.ipynb`](notebooks/LIGHTGBM.ipynb) | LightGBM, Q1/Q2 |
-| [`notebooks/XGBoost.ipynb`](notebooks/XGBoost.ipynb) | XGBoost, Q1/Q2 |
-| [`notebooks/deepmlp.ipynb`](notebooks/deepmlp.ipynb) | Deep MLP, Q1/Q2 |
-| [`notebooks/HIGGS_Chuong3_4_5.ipynb`](notebooks/HIGGS_Chuong3_4_5.ipynb) | Tổng hợp bảng và phân tích thực nghiệm |
-| [`notebooks/HIGGS_Verify_Duplicates_V3.ipynb`](notebooks/HIGGS_Verify_Duplicates_V3.ipynb) | Hậu kiểm dòng trùng trên CSV gốc |
-| [`scripts/verify_artifacts.py`](scripts/verify_artifacts.py) | Kiểm tra split, bảng kết quả và dự đoán Test từ artifact |
-| [`scripts/verify_filtered_test.py`](scripts/verify_filtered_test.py) | Tính lại chỉ số Test sau lọc ID trùng |
-| [`scripts/verify_duplicates.py`](scripts/verify_duplicates.py) | Tái quét dòng trùng từ HIGGS.csv gốc |
+| [`notebooks/LogisticRegression.ipynb`](notebooks/LogisticRegression.ipynb) | Logistic Regression, Q1 và Q2 |
+| [`notebooks/LIGHTGBM.ipynb`](notebooks/LIGHTGBM.ipynb) | LightGBM, Q1 và Q2 |
+| [`notebooks/XGBoost.ipynb`](notebooks/XGBoost.ipynb) | XGBoost, Q1 và Q2 |
+| [`notebooks/deepmlp.ipynb`](notebooks/deepmlp.ipynb) | Deep MLP, Q1 và Q2 |
+| [`notebooks/HIGGS_Chuong3_4_5.ipynb`](notebooks/HIGGS_Chuong3_4_5.ipynb) | Khảo sát dữ liệu và tổng hợp kết quả |
+| [`notebooks/HIGGS_Verify_Duplicates_V3.ipynb`](notebooks/HIGGS_Verify_Duplicates_V3.ipynb) | Kiểm tra bản ghi trùng từ CSV gốc |
+| [`scripts/`](scripts/README.md) | Ba script hậu kiểm kết quả, lọc Test và dữ liệu trùng |
+| [`docs/`](docs/README.md) | Hướng dẫn chạy và thông tin bản nộp |
+| [`requirements_verify.txt`](requirements_verify.txt) | Thư viện dùng cho ba script kiểm tra |
 
-Các notebook trình bày quy trình xử lý dữ liệu, thực nghiệm và phân tích kết quả; mã chạy cùng kết quả đã lưu được giữ nguyên. Notebook dùng các đường dẫn `/kaggle/input` và `/kaggle/working`; cần gắn dữ liệu và asset tương ứng khi chạy trên Kaggle.
+## Tải dữ liệu và kết quả
 
-## Tải dữ liệu HIGGS gốc
+1. Tải `HIGGS.csv.gz` tại [trang HIGGS của UCI](https://archive.ics.uci.edu/dataset/280/higgs) nếu cần chạy EDA, kiểm tra trùng hoặc huấn luyện. Giữ nguyên thứ tự 11 triệu dòng. Tệp này không nằm trong repository.
+2. Tại [Release v1.0.0-submission](https://github.com/12-HUNG-0148/higgs-ml-vs-dl-nhom-6/releases/tag/v1.0.0-submission), tải [`HIGGS_Results_Release_v1.zip`](https://github.com/12-HUNG-0148/higgs-ml-vs-dl-nhom-6/releases/download/v1.0.0-submission/HIGGS_Results_Release_v1.zip). Giải nén **một lớp** vào thư mục `bundle/` đặt cạnh `notebooks/`. Trong đó có `HIGGS_SPLIT.zip`, `HIGGS_Duplicate_Evidence.zip`, tám ZIP kết quả mô hình và `SHA256SUMS.txt`.
+3. Có thể tải thêm [`HIGGS_Audit_Recheck_20261203.zip`](https://github.com/12-HUNG-0148/higgs-ml-vs-dl-nhom-6/releases/download/v1.0.0-submission/HIGGS_Audit_Recheck_20261203.zip) để xem bảng hậu kiểm đã lưu. Release giữ nguyên tag của bản nộp; mã trên nhánh `main` có thể có các chỉnh sửa tài liệu mới hơn.
 
-1. Mở trang [UCI HIGGS](https://archive.ics.uci.edu/dataset/280/higgs) và tải `HIGGS.csv.gz` từ phần dữ liệu. Tệp gốc có 11 triệu dòng, không có header: cột đầu là nhãn, tiếp theo là 21 đặc trưng mức thấp và 7 đặc trưng mức cao.
-2. Giữ nguyên thứ tự dòng và gắn tệp vào Kaggle dưới `/kaggle/input` khi cần chạy EDA, quét trùng hoặc huấn luyện lại. Không đưa CSV 11 triệu dòng vào GitHub.
-3. Bộ chỉ số Train/Validation/Test cố định nằm trong `HIGGS_SPLIT.zip` ở asset Release bên dưới; cần dùng cùng bộ chỉ số này khi đối chiếu số liệu báo cáo.
+## Cài đặt và chạy
 
-## Kết quả trên Test đã lưu
-
-| Mô hình | ROC-AUC | Accuracy | F1 |
-|---|---:|---:|---:|
-| Logistic Regression | 0.684454 | 0.641472 | 0.686815 |
-| LightGBM | 0.823021 | 0.741248 | 0.757039 |
-| XGBoost | 0.823512 | 0.741716 | 0.757855 |
-| Deep MLP | **0.857609** | **0.772514** | **0.789726** |
-
-Các số này được tính lại từ dự đoán Test đã lưu. Script hậu kiểm artifact cho kết quả **51/51 PASS**, không huấn luyện mới.
-
-## Minh chứng và cách kiểm tra
-
-Tại [Releases](../../releases/tag/v1.0.0-submission), tải **asset `HIGGS_Results_Release_v1.zip`** gồm 8 ZIP kết quả mô hình, `HIGGS_SPLIT.zip`, `HIGGS_Duplicate_Evidence.zip`, các CSV/JSON hậu kiểm và manifest SHA-256. Tải thêm **[HIGGS_Audit_Recheck_20261203.zip](https://github.com/12-HUNG-0148/higgs-ml-vs-dl-nhom-6/releases/download/v1.0.0-submission/HIGGS_Audit_Recheck_20261203.zip)** để xem `checks.csv` với 51/51 PASS và các bảng tính lại. Giải nén asset kết quả trực tiếp vào `bundle/` cạnh `notebooks/`, rồi chạy từ gốc repository:
+Để **kiểm tra kết quả đã lưu**, cài thư viện và chạy lệnh sau từ thư mục gốc repository:
 
 ```bash
 python -m pip install -r requirements_verify.txt
@@ -51,11 +45,23 @@ python scripts/verify_artifacts.py --root bundle --out audit_recheck
 python scripts/verify_filtered_test.py --root bundle --out audit_recheck
 ```
 
-Các lệnh trên không cần dữ liệu HIGGS gốc và không fit mô hình. Muốn quét trùng từ CSV gốc, chạy `python scripts/verify_duplicates.py --root bundle --higgs /duong/dan/HIGGS.csv.gz --out duplicate_recheck` với đủ RAM và dung lượng lưu tạm. Khi chạy notebook trên Kaggle, gắn dữ liệu và các ZIP cần thiết vào `/kaggle/input`, kiểm tra đường dẫn và chủ động bật chế độ huấn luyện nếu cần; bấm Run All ở chế độ mặc định không tái tạo 120 lượt đã lưu. Hướng dẫn chi tiết ở [docs/REPRODUCE.md](docs/REPRODUCE.md); hướng dẫn nộp ở [docs/SUBMISSION.md](docs/SUBMISSION.md).
+Mở sáu notebook trong `notebooks/` bằng Kaggle/Jupyter. Bốn notebook mô hình có chế độ đọc kết quả đã lưu; cần gắn các ZIP tương ứng vào `/kaggle/input` hoặc đặt đường dẫn theo phần cấu hình ở đầu notebook. Muốn chạy lại huấn luyện hoặc notebook tổng hợp/kiểm tra trùng, cần thêm HIGGS gốc và bộ split, kiểm tra các đường dẫn `/kaggle/input` và `/kaggle/working` trong từng notebook. `requirements_verify.txt` dành cho script hậu kiểm, không phải danh sách đầy đủ của môi trường huấn luyện. Chạy `Run All` ở chế độ chỉ đọc không tái tạo các lượt huấn luyện lịch sử và có thể làm mất output lịch sử trong phiên notebook đang mở; hãy giữ bản notebook đã tải.
 
-## Giới hạn
+Hướng dẫn các chế độ chạy và quét trùng ở [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
 
-- CSV HIGGS gốc tải từ [UCI HIGGS](https://archive.ics.uci.edu/dataset/280/higgs), không đưa vào Git. Muốn huấn luyện lại cần đúng thứ tự 11 triệu dòng và split đã lưu.
-- 23.911 ID Test trùng với Train/Validation được ghi trong minh chứng. Phân tích lọc trùng trên artifact không tự tái quét toàn bộ CSV; dùng `verify_duplicates.py` nếu có CSV gốc và đủ RAM/dung lượng.
-- Deep MLP dùng giới hạn 20 epoch trong lịch sử đã lưu; không suy rộng thứ hạng sang ngân sách huấn luyện chưa thử.
-- `requirements_verify.txt` chỉ phục vụ kiểm định; môi trường huấn luyện lịch sử có thể khác.
+## Kết quả Test gốc đã lưu
+
+| Mô hình | ROC-AUC | Accuracy | F1-score |
+|---|---:|---:|---:|
+| Logistic Regression | 0,684454 | 0,641472 | 0,686815 |
+| LightGBM | 0,823021 | 0,741248 | 0,757039 |
+| XGBoost | 0,823512 | 0,741716 | 0,757855 |
+| Deep MLP | 0,857609 | 0,772514 | 0,789726 |
+
+Trong sáu mốc Q1, Deep MLP lần đầu vượt hai mô hình cây ở mốc 500 nghìn mẫu Train; tại 10 triệu mẫu, ROC-AUC Validation của Deep MLP là 0,856500. Ở Q2, ALL28 cho kết quả tốt nhất ở cả bốn mô hình. Sau khi bỏ 23.911 ID Test trùng nội dung với Train/Validation, thứ hạng ROC-AUC vẫn giữ nguyên. Đây là phân tích độ nhạy trên dự đoán đã lưu, không phải một lần huấn luyện với bộ chia mới.
+
+## Kiểm tra lại số liệu
+
+`bundle/SHA256SUMS.txt` ghi checksum cho các ZIP và bảng kết quả trong **gói Release**. `audit_recheck/checks.csv` ghi từng điều kiện PASS/FAIL; `test_metrics.csv`, `q2.csv` và `filtered_test_metrics.csv` có thể đối chiếu với báo cáo và ZIP hậu kiểm. Với đúng bộ artifact hiện tại, script kiểm tra artifact cho 51/51 PASS. Nếu có CSV gốc, dùng thêm `verify_duplicates.py` theo hướng dẫn để quét lại 11 triệu dòng; hai lệnh trên chưa tự thực hiện bước này.
+
+Những thay đổi về Markdown/comment của notebook làm checksum **file notebook** trên `main` khác trước; chúng không thay checksum của ZIP kết quả gốc. Kết luận chỉ áp dụng cho HIGGS, bốn cấu hình đã thử và ngân sách huấn luyện được lưu (Deep MLP tối đa 20 epoch). Thời gian chạy CPU/GPU không được đo trong điều kiện phần cứng giống nhau.
