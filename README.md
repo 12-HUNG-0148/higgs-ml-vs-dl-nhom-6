@@ -27,6 +27,7 @@ Bốn mô hình là Logistic Regression, LightGBM, XGBoost và Deep MLP. Logisti
 | [`notebooks/HIGGS_Verify_Duplicates_V3.ipynb`](notebooks/HIGGS_Verify_Duplicates_V3.ipynb) | Kiểm tra bản ghi trùng từ CSV gốc |
 | [`scripts/`](scripts/README.md) | Ba script hậu kiểm kết quả, lọc Test và dữ liệu trùng |
 | [`docs/`](docs/README.md) | Hướng dẫn chạy và thông tin bản nộp |
+| [`requirements_train.txt`](requirements_train.txt) | Thư viện dùng để chạy notebook và huấn luyện mô hình |
 | [`requirements_verify.txt`](requirements_verify.txt) | Thư viện dùng cho ba script kiểm tra |
 
 ## Tải dữ liệu và kết quả
@@ -45,9 +46,15 @@ python scripts/verify_artifacts.py --root bundle --out audit_recheck
 python scripts/verify_filtered_test.py --root bundle --out audit_recheck
 ```
 
-Mở sáu notebook trong `notebooks/` bằng Kaggle/Jupyter. Bốn notebook mô hình có chế độ đọc kết quả đã lưu; cần gắn các ZIP tương ứng vào `/kaggle/input` hoặc đặt đường dẫn theo phần cấu hình ở đầu notebook. Muốn chạy lại huấn luyện hoặc notebook tổng hợp/kiểm tra trùng, cần thêm HIGGS gốc và bộ split, kiểm tra các đường dẫn `/kaggle/input` và `/kaggle/working` trong từng notebook. `requirements_verify.txt` dành cho script hậu kiểm, không phải danh sách đầy đủ của môi trường huấn luyện. Chạy `Run All` ở chế độ chỉ đọc không tái tạo các lượt huấn luyện lịch sử và có thể làm mất output lịch sử trong phiên notebook đang mở; hãy giữ bản notebook đã tải.
+Để **chạy notebook hoặc huấn luyện lại**, dùng Python 3.13 và cài thư viện tham chiếu:
 
-Hướng dẫn các chế độ chạy và quét trùng ở [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
+```bash
+python -m pip install -r requirements_train.txt
+```
+
+Mở sáu notebook trong `notebooks/` bằng Kaggle/Jupyter. Bốn notebook mô hình có chế độ đọc kết quả đã lưu; cần gắn các ZIP tương ứng vào `/kaggle/input` hoặc đặt đường dẫn theo phần cấu hình ở đầu notebook. Muốn chạy lại huấn luyện hoặc notebook tổng hợp/kiểm tra trùng, cần thêm HIGGS gốc và bộ split, rồi kiểm tra các đường dẫn `/kaggle/input` và `/kaggle/working` trong từng notebook.
+
+`requirements_train.txt` là môi trường tham chiếu, chưa phải bản khôi phục chính xác môi trường huấn luyện gốc của cả bốn mô hình; `requirements_verify.txt` chỉ dùng cho script hậu kiểm. Cách chọn chế độ chạy và cài PyTorch cho GPU nằm trong [hướng dẫn chạy](docs/REPRODUCE.md). Chạy `Run All` ở chế độ chỉ đọc không tái tạo các lượt huấn luyện lịch sử và có thể làm mất output lịch sử trong phiên notebook đang mở; hãy giữ bản notebook đã tải.
 
 ## Kết quả Test gốc đã lưu
 
