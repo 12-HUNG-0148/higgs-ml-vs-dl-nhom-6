@@ -1,3 +1,3 @@
-# HIGGS notebooks
+# Notebook thực nghiệm HIGGS
 
-Bốn notebook mô hình, một notebook tổng hợp và một notebook hậu kiểm trùng lặp. Xem hướng dẫn chạy và giới hạn tại README ở thư mục gốc.
+Thư mục gồm bốn notebook mô hình (Logistic Regression, LightGBM, XGBoost, Deep MLP), một notebook tổng hợp dữ liệu và kết quả, cùng một notebook kiểm tra bản ghi trùng lặp. Hướng dẫn tải dữ liệu, chạy code và đối chiếu minh chứng nằm trong [README của dự án](../README.md).
