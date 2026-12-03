@@ -22,7 +22,13 @@ Mã nguồn đồ án Học sâu (Nhóm 6): Logistic Regression, LightGBM, XGBoo
 | [`scripts/verify_filtered_test.py`](scripts/verify_filtered_test.py) | Tính lại chỉ số Test sau lọc ID trùng |
 | [`scripts/verify_duplicates.py`](scripts/verify_duplicates.py) | Tái quét dòng trùng từ HIGGS.csv gốc |
 
-Các notebook và script là bản chốt, được chép nguyên byte từ gói kết quả đã kiểm tra. Notebook chạy trong Kaggle với các đường dẫn `/kaggle/input` và `/kaggle/working`; chỉ clone repository chưa đủ để huấn luyện lại.
+Mã chạy và output lịch sử trong notebook được giữ nguyên; bốn cell Markdown mở đầu đã được rút gọn để dễ đọc. Notebook dùng các đường dẫn `/kaggle/input` và `/kaggle/working`; chỉ tải repository chưa đủ để huấn luyện lại.
+
+## Tải dữ liệu HIGGS gốc
+
+1. Mở trang [UCI HIGGS](https://archive.ics.uci.edu/dataset/280/higgs) và tải `HIGGS.csv.gz` từ phần dữ liệu. Tệp gốc có 11 triệu dòng, không có header: cột đầu là nhãn, tiếp theo là 21 đặc trưng mức thấp và 7 đặc trưng mức cao.
+2. Giữ nguyên thứ tự dòng và gắn tệp vào Kaggle dưới `/kaggle/input` khi cần chạy EDA, quét trùng hoặc huấn luyện lại. Không đưa CSV 11 triệu dòng vào GitHub.
+3. Bộ chỉ số Train/Validation/Test cố định nằm trong `HIGGS_SPLIT.zip` ở asset Release bên dưới; cần dùng cùng bộ chỉ số này khi đối chiếu số liệu báo cáo.
 
 ## Kết quả trên Test đã lưu
 
@@ -37,7 +43,7 @@ Các số này được tính lại từ dự đoán Test đã lưu. Script hậ
 
 ## Minh chứng và cách kiểm tra
 
-Tại [Releases](../../releases/tag/v1.0.0-submission), tải **asset `HIGGS_Results_Release_v1.zip`** gồm 8 ZIP kết quả mô hình, `HIGGS_SPLIT.zip`, `HIGGS_Duplicate_Evidence.zip`, các CSV/JSON hậu kiểm và manifest SHA-256. Giải nén asset trực tiếp vào `bundle/` cạnh `notebooks/` rồi chạy:
+Tại [Releases](../../releases/tag/v1.0.0-submission), tải **asset `HIGGS_Results_Release_v1.zip`** gồm 8 ZIP kết quả mô hình, `HIGGS_SPLIT.zip`, `HIGGS_Duplicate_Evidence.zip`, các CSV/JSON hậu kiểm và manifest SHA-256. Tải thêm **[HIGGS_Audit_Recheck_20261203.zip](https://github.com/12-HUNG-0148/higgs-ml-vs-dl-nhom-6/releases/download/v1.0.0-submission/HIGGS_Audit_Recheck_20261203.zip)** để xem `checks.csv` với 51/51 PASS và các bảng tính lại. Giải nén asset kết quả trực tiếp vào `bundle/` cạnh `notebooks/`, rồi chạy từ gốc repository:
 
 ```bash
 python -m pip install -r requirements_verify.txt
@@ -45,7 +51,7 @@ python scripts/verify_artifacts.py --root bundle --out audit_recheck
 python scripts/verify_filtered_test.py --root bundle --out audit_recheck
 ```
 
-Các lệnh trên không cần dữ liệu HIGGS gốc và không fit mô hình. Hướng dẫn kiểm tra chi tiết ở [docs/REPRODUCE.md](docs/REPRODUCE.md); hướng dẫn nộp ở [docs/SUBMISSION.md](docs/SUBMISSION.md).
+Các lệnh trên không cần dữ liệu HIGGS gốc và không fit mô hình. Muốn quét trùng từ CSV gốc, chạy `python scripts/verify_duplicates.py --root bundle --higgs /duong/dan/HIGGS.csv.gz --out duplicate_recheck` với đủ RAM và dung lượng lưu tạm. Khi chạy notebook trên Kaggle, gắn dữ liệu và các ZIP cần thiết vào `/kaggle/input`, kiểm tra đường dẫn và chủ động bật chế độ huấn luyện nếu cần; bấm Run All ở chế độ mặc định không tái tạo 120 lượt đã lưu. Hướng dẫn chi tiết ở [docs/REPRODUCE.md](docs/REPRODUCE.md); hướng dẫn nộp ở [docs/SUBMISSION.md](docs/SUBMISSION.md).
 
 ## Giới hạn
 
