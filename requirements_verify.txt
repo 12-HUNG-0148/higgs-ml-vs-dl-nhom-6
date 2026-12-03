@@ -1,0 +1,6 @@
+# Môi trường tối thiểu để chạy scripts/verify_artifacts.py và verify_filtered_test.py
+# Phiên bản kiểm định từ gói gốc; không phải toàn bộ môi trường huấn luyện lịch sử.
+numpy==2.3.5
+pandas==2.2.3
+scikit-learn==1.8.0
+PyMuPDF==1.26.7

@@ -1,0 +1,29 @@
+# HIGGS raw data and packages distributed as GitHub Release assets
+HIGGS.csv
+HIGGS.csv.gz
+*.zip
+*.rar
+*.7z
+bundle/
+data/
+checkpoints/
+models/
+outputs/
+audit_recheck/
+duplicate_recheck/
+*.joblib
+*.pkl
+*.pth
+*.pt
+*.ckpt
+
+# Local secrets and temporary files
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
