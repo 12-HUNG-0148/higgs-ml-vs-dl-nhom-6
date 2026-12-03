@@ -22,7 +22,7 @@ Mã nguồn đồ án Học sâu (Nhóm 6): Logistic Regression, LightGBM, XGBoo
 | [`scripts/verify_filtered_test.py`](scripts/verify_filtered_test.py) | Tính lại chỉ số Test sau lọc ID trùng |
 | [`scripts/verify_duplicates.py`](scripts/verify_duplicates.py) | Tái quét dòng trùng từ HIGGS.csv gốc |
 
-Mã chạy và output lịch sử trong notebook được giữ nguyên; bốn cell Markdown mở đầu đã được rút gọn để dễ đọc. Notebook dùng các đường dẫn `/kaggle/input` và `/kaggle/working`; chỉ tải repository chưa đủ để huấn luyện lại.
+Các notebook trình bày quy trình xử lý dữ liệu, thực nghiệm và phân tích kết quả; mã chạy cùng kết quả đã lưu được giữ nguyên. Notebook dùng các đường dẫn `/kaggle/input` và `/kaggle/working`; cần gắn dữ liệu và asset tương ứng khi chạy trên Kaggle.
 
 ## Tải dữ liệu HIGGS gốc
 
