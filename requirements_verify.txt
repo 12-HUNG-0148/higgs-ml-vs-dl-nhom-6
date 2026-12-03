@@ -1,5 +1,4 @@
-# Môi trường tối thiểu để chạy scripts/verify_artifacts.py và verify_filtered_test.py
-# Phiên bản kiểm định từ gói gốc; không phải toàn bộ môi trường huấn luyện lịch sử.
+# Thư viện cho ba script kiểm tra; môi trường huấn luyện nằm trong notebook.
 numpy==2.3.5
 pandas==2.2.3
 scikit-learn==1.8.0

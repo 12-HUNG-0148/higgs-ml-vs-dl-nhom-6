@@ -1,4 +1,4 @@
-# HIGGS raw data and packages distributed as GitHub Release assets
+# Dữ liệu và kết quả thực nghiệm lưu ngoài repository
 HIGGS.csv
 HIGGS.csv.gz
 *.zip
@@ -17,7 +17,7 @@ duplicate_recheck/
 *.pt
 *.ckpt
 
-# Local secrets and temporary files
+# Tệp tạo trên máy cá nhân
 .env
 .env.*
 !.env.example
