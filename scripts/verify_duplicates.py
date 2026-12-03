@@ -1,7 +1,4 @@
-"""Re-run historical exact duplicate audit from HIGGS.csv(.gz); no training.
-Uses same float32 parsing, pandas row hash and exact 29-column grouping as chapter 3.
-Outputs only after computation. Do not relabel a mismatched audit as historical.
-"""
+"""Quét HIGGS.csv(.gz) và đối sánh bản ghi trùng trên đủ 29 cột float32."""
 from pathlib import Path
 import argparse, hashlib, io, json, zipfile, tempfile, os
 import numpy as np

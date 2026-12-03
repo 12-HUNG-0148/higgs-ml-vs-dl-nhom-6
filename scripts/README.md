@@ -1,3 +1,7 @@
-# Kiểm tra kết quả HIGGS
+# Script kiểm tra kết quả
 
-Tải asset trong Release, giải nén vào `bundle/`, rồi chạy các lệnh hậu kiểm theo README ở thư mục gốc. Các script này không huấn luyện lại mô hình.
+- `verify_artifacts.py`: kiểm tra split, các lượt chạy và tính lại chỉ số từ ZIP mô hình.
+- `verify_filtered_test.py`: tính chỉ số Test sau khi bỏ ID trùng đã lưu.
+- `verify_duplicates.py`: quét lại HIGGS gốc và đối sánh bản ghi trùng.
+
+Tải gói kết quả và chạy theo [hướng dẫn](../docs/REPRODUCE.md). Các script không huấn luyện lại mô hình.

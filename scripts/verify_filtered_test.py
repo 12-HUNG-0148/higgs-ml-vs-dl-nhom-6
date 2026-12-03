@@ -21,9 +21,9 @@ for name,exp in zip(['LogisticRegression','LightGBM','XGBoost','DeepMLP'],expect
   if kind=='filtered':assert (round(row['roc_auc'],6),round(row['f1'],6))==exp
   rows.append(row)
 pd.DataFrame(rows).to_csv(out/'filtered_test_metrics.csv',index=False)
-# preserve original evidence; separate audit of actual verification
+# Ghi kết quả hậu kiểm ra thư mục riêng.
 (out/'step2_verification.json').write_text(json.dumps({'evidence_zip_sha256':sha((P/'HIGGS_Duplicate_Evidence.zip').read_bytes()),'id_hash_match':True,'historical_split_fingerprints_match':True,'test_label_hash_matches_all_four':True,'all_removed_labels_background':True,'eight_report_metrics_match_6_decimals':True,'raw_HIGGS_reexecuted_here':False,'raw_HIGGS_run_source':'User-provided Kaggle V3 JSON; count checks passed per JSON','new_training_runs':0},indent=2),encoding='utf8')
-# New derivative audit (do not mutate original Kaggle ZIP/JSON).
+# Lưu bản tổng hợp hậu kiểm, giữ nguyên ZIP minh chứng.
 verified=dict(r)
 verified['filtered_metrics_status']='COMPUTED_VERIFIED_FROM_SAVED_TEST_PREDICTIONS'
 verified['filtered_metrics_source']='filtered_test_metrics.csv; computed in this script; original Kaggle JSON retained unchanged'

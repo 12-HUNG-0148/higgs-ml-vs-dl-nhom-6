@@ -1,4 +1,4 @@
-"""Read-only validation of original ZIPs and recovered split; no training."""
+"""Kiểm tra split và kết quả từ các ZIP đã lưu."""
 import argparse, hashlib, io, json, zipfile, sys
 from pathlib import Path
 import numpy as np
